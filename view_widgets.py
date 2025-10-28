@@ -10,6 +10,7 @@ class MainWidgets:
         self.answer_lbl = MainHandlers(self)
         self.btn = None
         self.btn_clear = None
+        self.btn_delete = None
         self.ent = None
         self.ent_delete = None
         self.create_window()
@@ -34,6 +35,13 @@ class MainWidgets:
         command = self.controller.clear
         )
         self.btn_clear.pack()
+
+        self.btn_delete = tk.Button(
+            self.parent,
+            text= '⬅️',
+            command = self.controller.delete_last
+        )
+        self.btn_delete.pack()
 
         self.ent = tk.Entry(self.parent)
         self.ent.pack()

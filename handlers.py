@@ -9,6 +9,11 @@ class MainHandlers:
 
     def get_input(self):
         text = self.main_widgets.get_entry_text()
+        if not text:
+            self.main_widgets.answer_lbl.config(text='Поле ввода пустое')
+            return None
+
+        # TODO проверка, что text не пустой. Если пустой - предупредить пользователя (подсветить поле ввода красным ободком)
         try:
             answer = solve(text)
         except ApiError as e:
@@ -23,5 +28,12 @@ class MainHandlers:
 
     def clear(self):
         return self.main_widgets.ent.delete(0, tk.END)
+
+    def delete_last(self):
+        return  self.main_widgets.ent.delete(len(self.main_widgets.get_entry_text()) - 1, tk.END)
+
+
+
+
 
 
